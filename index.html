@@ -35,6 +35,21 @@ input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid var
 .note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}.hidden{display:none!important}
 footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
 @media(min-width:560px){.app{padding:22px}.card{padding:19px}.birdlist{min-height:470px}}
+/* Keep the whole scrolling surface above floating mobile browser controls. */
+@media (pointer:coarse) and (display-mode:browser) {
+  body{padding-bottom:0;overflow:hidden}
+  .app{
+    min-height:0;
+    height:calc(100vh - 88px);
+    height:calc(100dvh - env(safe-area-inset-top,0px) - max(88px,env(safe-area-inset-bottom,0px)));
+    overflow-y:auto;
+    scroll-padding-bottom:16px;
+  }
+  .birdlayout{grid-template-columns:104px 1fr}
+  .birdnums{grid-template-columns:repeat(2,1fr);align-content:start}
+  .birdnum{height:46px}
+  .birdlist{min-height:254px}
+}
 </style>
 </head>
 <body><div class="app">
@@ -87,14 +102,18 @@ footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
 const cats=[['birds','Bird points'],['goals','End-of-round goals'],['bonus','Bonus cards'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
 let players=[],active=0,screen='setup',birdValues=[],goalMode='green',goalRounds=[null,null,null,null],goalHistory=[],numValue='',numHistory=[],numCat='eggs';
 const $=id=>document.getElementById(id);
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');screen=id;window.scrollTo(0,0)}
+function scrollToStart(){
+  document.querySelector('.app').scrollTop=0;
+  window.scrollTo(0,0);
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');screen=id;scrollToStart()}
 function total(p){return Object.values(p.scores).reduce((a,b)=>a+(Number(b)||0),0)}
 function initFields(){let box=$('nameFields');box.innerHTML='';players.forEach((p,i)=>{let d=document.createElement('div');d.className='row';d.innerHTML=`<label class="muted" style="width:65px">Player ${i+1}</label><input type="text" maxlength="22" value="${esc(p.name)}" aria-label="Player ${i+1} name">`;d.querySelector('input').oninput=e=>p.name=e.target.value;box.append(d)})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addPlayer(){if(players.length<5){players.push({name:'Player '+(players.length+1),scores:{birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0}});initFields()}}
 function start(){players.forEach((p,i)=>{if(!p.name.trim())p.name='Player '+(i+1)});active=0;show('main');renderMain()}
 function renderMain(){let p=players[active];$('mainPlayerLabel').textContent=p.name.toUpperCase();$('mainTotal').textContent=total(p);$('playerCounter').textContent=`${active+1} of ${players.length}`;$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${p.scores[key]??0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});$('switchPlayer').textContent=active===players.length-1?'First player ↺':'Next player →';renderLeaderboard()}
-function renderLeaderboard(){$('leaderboard').innerHTML='';players.map((p,i)=>({p,i,s:total(p)})).sort((a,b)=>b.s-a.s).forEach(x=>{let d=document.createElement('div');d.className='player';d.innerHTML=`<span class="name">${esc(x.p.name)}</span><span class="score">${x.s}</span><button class="btn">View</button>`;d.querySelector('button').onclick=()=>{active=x.i;renderMain();window.scrollTo(0,0)};$('leaderboard').append(d)})}
+function renderLeaderboard(){$('leaderboard').innerHTML='';players.map((p,i)=>({p,i,s:total(p)})).sort((a,b)=>b.s-a.s).forEach(x=>{let d=document.createElement('div');d.className='player';d.innerHTML=`<span class="name">${esc(x.p.name)}</span><span class="score">${x.s}</span><button class="btn">View</button>`;d.querySelector('button').onclick=()=>{active=x.i;renderMain();scrollToStart()};$('leaderboard').append(d)})}
 function openCat(k){if(k==='birds'){birdValues=[];renderBirds();show('birds')}else if(k==='goals'){goalRounds=[null,null,null,null];goalHistory=[];renderGoals();show('goals')}else{numCat=k;numValue=String(players[active].scores[k]||'');numHistory=[];renderNumeric();show('numeric')}}
 function setScore(k,v){players[active].scores[k]=Number(v)||0;renderMain();show('main')}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{renderMain();show('main')});
