@@ -35,16 +35,20 @@ input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid var
 .note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}.hidden{display:none!important}
 footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
 @media(min-width:560px){.app{padding:22px}.card{padding:19px}.birdlist{min-height:470px}}
-/* Keep the whole scrolling surface above floating mobile browser controls. */
-@media (pointer:coarse) and (display-mode:browser) {
-  body{padding-bottom:0;overflow:hidden}
-  .app{
-    min-height:0;
-    height:calc(100vh - 88px);
-    height:calc(100dvh - env(safe-area-inset-top,0px) - max(88px,env(safe-area-inset-bottom,0px)));
-    overflow-y:auto;
-    scroll-padding-bottom:16px;
+
+
+/* iPhone Safari: keep the original layout and let the page scroll naturally.
+   Extra bottom clearance lets the last controls be brought fully above Safari's toolbar. */
+@media (pointer:coarse) {
+  html { min-height:100%; }
+  body { min-height:100%; overflow-x:hidden; overflow-y:auto; }
+  .app {
+    min-height:100dvh;
+    height:auto;
+    overflow:visible;
+    padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px));
   }
+  .screen { min-height:0; }
 }
 </style>
 </head>
@@ -92,7 +96,7 @@ footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
   <div class="btnrow"><button class="btn" id="numUndo">↶ Undo</button><button class="btn" id="numClear">Clear</button><button class="btn primary" id="numSet">Set</button></div>
  </div>
 </section>
-<footer>Version 1.0.0</footer>
+<footer>Version 1.0.1</footer>
 </div>
 <script>
 const cats=[['birds','Bird points'],['goals','End-of-round goals'],['bonus','Bonus cards'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
