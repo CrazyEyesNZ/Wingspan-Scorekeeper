@@ -1,4 +1,4 @@
-WINGSPAN SCOREKEEPER — VERSION 1.0.1
+WINGSPAN SCOREKEEPER — VERSION 1.0.2
 
 Files:
 - index.html: the scoring app
@@ -13,3 +13,5 @@ The app stores scores in the current page session only in this first build; do n
 This is a standalone prototype and is not affiliated with Stonemaier Games.
 
 Version 1.0.1: restored natural iPhone Safari page scrolling and added bottom clearance so calculator controls can be scrolled fully above Safari's toolbar. No scoring logic or screen layout was redesigned.
+
+Version 1.0.2: responsive compact mobile layout across calculator pages.
