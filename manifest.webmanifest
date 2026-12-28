@@ -1,0 +1,9 @@
+{
+  "name": "Wingspan Scorekeeper",
+  "short_name": "Wingspan Score",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#284b3b",
+  "icons": []
+}

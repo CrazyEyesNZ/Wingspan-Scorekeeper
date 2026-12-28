@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#284b3b">
+<title>Wingspan Scorekeeper</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f4f1e8;--panel:#fffdf7;--ink:#24352b;--muted:#68766b;--green:#315c45;--green2:#dce9dc;--gold:#c59b4a;--line:#d9dfd5;--red:#9d4c43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;min-height:100dvh;padding:14px 14px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:19px}.sub{font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #253b2b0b}
+h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:18px}h3{font-size:15px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.total{font-size:38px;font-weight:800;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;color:var(--ink);font-weight:650}
+.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.soft{background:var(--green2);border-color:var(--green2)}.btn.danger{color:var(--red)}
+.btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.btnrow .btn{padding:13px 5px}
+.players{display:grid;gap:9px}.player{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}.player .name{font-weight:750;flex:1}.player .score{font-size:22px;font-weight:800;color:var(--green)}
+input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0}.grow{flex:1}
+.screen{display:none}.screen.active{display:block}
+.back{background:none;border:0;color:var(--green);font-weight:750;padding:7px 0;margin-bottom:8px}
+.category{display:flex;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);gap:8px}.category:last-child{border:0}.category .label{flex:1;font-weight:650}.category .val{font-weight:800;font-size:19px;min-width:34px;text-align:right}
+.numbergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.key{height:64px;background:white;border:1px solid var(--line);border-radius:13px;font-size:26px;font-weight:700;color:var(--ink)}.key:active,.btn:active{transform:scale(.98)}
+.key.zero{grid-column:2}.key.wide{grid-column:span 2}
+.birdlayout{display:grid;grid-template-columns:76px 1fr;gap:12px}.birdnums{display:grid;gap:6px}.birdnum{height:39px;border:1px solid #9aaf9d;background:var(--green2);border-radius:8px;font-size:20px;font-weight:750;color:var(--green)}
+.birdlist{border:1px dashed #aab6aa;border-radius:12px;padding:8px;min-height:390px}.birditem{display:flex;align-items:center;padding:6px 5px;border-bottom:1px solid var(--line);gap:8px}.birditem strong{margin-left:auto;font-size:18px}.x{border:0;background:none;color:var(--muted);font-size:20px;padding:0 5px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mode button{padding:12px 6px}.mode button.selected{background:var(--green);color:white;border-color:var(--green)}
+.roundrow{display:grid;grid-template-columns:65px 1fr 44px;align-items:center;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}.placements{display:flex;justify-content:space-around;gap:4px}.place{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:47px;color:var(--ink)}.circle{width:42px;height:42px;border-radius:50%;border:1px solid #a7b4a8;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,var(--green) 0deg,#e7ece5 0deg);font-weight:800}
+.place small{font-size:10px;color:var(--muted)}.roundpoints{text-align:right;font-weight:800;font-size:19px}
+.bluechoices{display:flex;gap:4px;justify-content:space-between}.bluechoices button{flex:1;padding:11px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}.hidden{display:none!important}
+footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
+@media(min-width:560px){.app{padding:22px}.card{padding:19px}.birdlist{min-height:470px}}
+</style>
+</head>
+<body><div class="app">
+<header><div><div class="brand">🪶 WINGSPAN SCOREKEEPER</div><div class="sub">Game score calculator</div></div><button class="btn" id="newGameBtn">New game</button></header>
+
+<section id="setup" class="screen active">
+ <div class="card"><h1>Set up your game</h1><p class="muted" style="margin:5px 0 14px">Choose 1–5 players and enter their names.</p>
+ <div id="nameFields" class="players"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="addPlayer">+ Add player</button><button class="btn primary grow" id="startGame">Start game</button></div></div>
+</section>
+
+<section id="main" class="screen">
+ <div class="card"><div class="topline"><div><div class="muted" id="mainPlayerLabel">PLAYER</div><div class="total" id="mainTotal">0</div><div class="muted">TOTAL SCORE</div></div><button class="btn" id="switchPlayer">Next player →</button></div></div>
+ <div class="card"><div class="topline"><h2 id="scoreTitle">Scorecard</h2><span class="muted" id="playerCounter"></span></div><div id="categories"></div></div>
+ <div class="card"><h2>Game leaderboard</h2><div id="leaderboard" class="players" style="margin-top:10px"></div></div>
+ <button class="btn" id="backSetup">Edit players</button>
+</section>
+
+<section id="birds" class="screen">
+ <button class="back" data-back>← Scorecard</button>
+ <div class="card">
+  <div class="topline"><div><div class="muted">TOTAL BIRD POINTS</div><div class="total" id="birdTotal">0</div></div><div class="muted" id="birdCount">0 / 15 birds</div></div>
+  <div class="birdlayout" style="margin-top:14px"><div class="birdnums" id="birdNumbers"></div><div class="birdlist" id="birdList"></div></div>
+  <div class="btnrow"><button class="btn" id="birdUndo">↶ Undo</button><button class="btn" id="birdClear">Clear</button><button class="btn primary" id="birdSet">Set</button></div>
+ </div>
+</section>
+
+<section id="goals" class="screen">
+ <button class="back" data-back>← Scorecard</button>
+ <div class="card">
+  <div class="topline"><div><div class="muted">END-OF-ROUND POINTS</div><div class="total" id="goalTotal">0</div></div><div class="muted" id="goalCount">0 / 4 rounds</div></div>
+  <div class="mode"><button class="btn selected" data-mode="green">Green · Majority</button><button class="btn" data-mode="blue">Blue · 1 each</button></div>
+  <div id="greenGoals"></div><div id="blueGoals" class="hidden"></div>
+  <p class="note" id="goalNote">Tap a placement circle once per tied player. After five segments, the next tap clears it. Ties share the points for the occupied places, rounded down.</p>
+  <div class="btnrow"><button class="btn" id="goalUndo">↶ Undo</button><button class="btn" id="goalClear">Clear</button><button class="btn primary" id="goalSet">Set</button></div>
+ </div>
+</section>
+
+<section id="numeric" class="screen">
+ <button class="back" data-back>← Scorecard</button>
+ <div class="card">
+  <div class="muted" id="numericLabel">EGGS</div><div class="total" id="numericValue">0</div>
+  <div class="numbergrid" id="keypad"></div>
+  <div class="btnrow"><button class="btn" id="numUndo">↶ Undo</button><button class="btn" id="numClear">Clear</button><button class="btn primary" id="numSet">Set</button></div>
+ </div>
+</section>
+<footer>Version 1.0.0</footer>
+</div>
+<script>
+const cats=[['birds','Bird points'],['goals','End-of-round goals'],['bonus','Bonus cards'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
+let players=[],active=0,screen='setup',birdValues=[],goalMode='green',goalRounds=[null,null,null,null],goalHistory=[],numValue='',numHistory=[],numCat='eggs';
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');screen=id;window.scrollTo(0,0)}
+function total(p){return Object.values(p.scores).reduce((a,b)=>a+(Number(b)||0),0)}
+function initFields(){let box=$('nameFields');box.innerHTML='';players.forEach((p,i)=>{let d=document.createElement('div');d.className='row';d.innerHTML=`<label class="muted" style="width:65px">Player ${i+1}</label><input type="text" maxlength="22" value="${esc(p.name)}" aria-label="Player ${i+1} name">`;d.querySelector('input').oninput=e=>p.name=e.target.value;box.append(d)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addPlayer(){if(players.length<5){players.push({name:'Player '+(players.length+1),scores:{birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0}});initFields()}}
+function start(){players.forEach((p,i)=>{if(!p.name.trim())p.name='Player '+(i+1)});active=0;show('main');renderMain()}
+function renderMain(){let p=players[active];$('mainPlayerLabel').textContent=p.name.toUpperCase();$('mainTotal').textContent=total(p);$('playerCounter').textContent=`${active+1} of ${players.length}`;$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${p.scores[key]??0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});$('switchPlayer').textContent=active===players.length-1?'First player ↺':'Next player →';renderLeaderboard()}
+function renderLeaderboard(){$('leaderboard').innerHTML='';players.map((p,i)=>({p,i,s:total(p)})).sort((a,b)=>b.s-a.s).forEach(x=>{let d=document.createElement('div');d.className='player';d.innerHTML=`<span class="name">${esc(x.p.name)}</span><span class="score">${x.s}</span><button class="btn">View</button>`;d.querySelector('button').onclick=()=>{active=x.i;renderMain();window.scrollTo(0,0)};$('leaderboard').append(d)})}
+function openCat(k){if(k==='birds'){birdValues=[];renderBirds();show('birds')}else if(k==='goals'){goalRounds=[null,null,null,null];goalHistory=[];renderGoals();show('goals')}else{numCat=k;numValue=String(players[active].scores[k]||'');numHistory=[];renderNumeric();show('numeric')}}
+function setScore(k,v){players[active].scores[k]=Number(v)||0;renderMain();show('main')}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{renderMain();show('main')});
+$('addPlayer').onclick=addPlayer;$('startGame').onclick=start;$('switchPlayer').onclick=()=>{active=(active+1)%players.length;renderMain()};$('backSetup').onclick=()=>{initFields();show('setup')};$('newGameBtn').onclick=()=>{if(confirm('Start a new game? Current scores will be cleared.')){players.forEach(p=>p.scores={birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0});renderMain();show('main')}};
+for(let i=0;i<10;i++){let b=document.createElement('button');b.className='birdnum';b.textContent=i;b.onclick=()=>{if(birdValues.length<15){birdValues.push(i);renderBirds()}};$('birdNumbers').append(b)}
+function renderBirds(){$('birdTotal').textContent=birdValues.reduce((a,b)=>a+b,0);$('birdCount').textContent=`${birdValues.length} / 15 birds`;$('birdList').innerHTML=birdValues.length?'':'<p class="muted" style="text-align:center;padding:35px 5px">Tap a value to add a bird.</p>';birdValues.forEach((v,i)=>{let d=document.createElement('div');d.className='birditem';d.innerHTML=`<span class="muted">${i+1}.</span><strong>${v}</strong><button class="x" aria-label="Remove bird">×</button>`;d.querySelector('button').onclick=()=>{birdValues.splice(i,1);renderBirds()};$('birdList').append(d)})}
+$('birdUndo').onclick=()=>{birdValues.pop();renderBirds()};$('birdClear').onclick=()=>{birdValues=[];renderBirds()};$('birdSet').onclick=()=>setScore('birds',birdValues.reduce((a,b)=>a+b,0));
+const greenPts=[[4,1,0,0,0],[5,2,1,0,0],[6,3,2,0,0],[7,4,3,0,0]];
+function goalScore(i){let r=goalRounds[i];if(!r)return 0;if(goalMode==='blue')return r.count;let vals=greenPts[i].slice(r.rank,r.rank+r.count);return Math.floor(vals.reduce((a,b)=>a+b,0)/r.count)}
+function goalSum(){return goalRounds.reduce((s,r,i)=>s+goalScore(i),0)}
+function renderGoals(){$('goalTotal').textContent=goalSum();$('goalCount').textContent=goalRounds.filter(Boolean).length+' / 4 rounds';$('greenGoals').innerHTML='';greenPts.forEach((pts,i)=>{let row=document.createElement('div');row.className='roundrow';row.innerHTML=`<strong>Round ${i+1}</strong><div class="placements"></div><div class="roundpoints">${goalMode==='green'?goalScore(i):goalScore(i)}</div>`;let placements=row.querySelector('.placements');['1st','2nd','3rd','0'].forEach((label,j)=>{if(j===3)return;let count=goalRounds[i]?.rank===j?goalRounds[i].count:0;let b=document.createElement('button');b.className='place';let deg=count*72;b.innerHTML=`<span class="circle" style="background:conic-gradient(var(--green) 0deg ${deg}deg,#e7ece5 ${deg}deg 360deg)">${pts[j]}</span><small>${label}${count?' · '+count:''}</small>`;b.onclick=()=>{goalHistory.push(structuredClone(goalRounds));let old=goalRounds[i];if(old?.rank===j){goalRounds[i]=old.count>=5?null:{rank:j,count:old.count+1}}else goalRounds[i]={rank:j,count:1};renderGoals()};placements.append(b)});$('greenGoals').append(row)});$('blueGoals').innerHTML='';goalRounds.forEach((r,i)=>{let row=document.createElement('div');row.className='roundrow';row.style.gridTemplateColumns='65px 1fr 44px';row.innerHTML=`<strong>Round ${i+1}</strong><div class="bluechoices"></div><div class="roundpoints">${r?.count??'–'}</div>`;[0,1,2,3,4,5].forEach(n=>{let b=document.createElement('button');b.className='btn '+(r?.count===n?'primary':'');b.textContent=n;b.onclick=()=>{goalHistory.push(structuredClone(goalRounds));goalRounds[i]=r?.count===n?null:{count:n};renderGoals()};row.querySelector('.bluechoices').append(b)});$('blueGoals').append(row)});$('greenGoals').classList.toggle('hidden',goalMode!=='green');$('blueGoals').classList.toggle('hidden',goalMode!=='blue');$('goalNote').textContent=goalMode==='green'?'Tap a placement once for each tied player. A fifth segment fills the circle; the next tap clears it. Tied players share the points for the occupied places, rounded down.':'Select the number of qualifying items, from 0 to 5. Each item is worth 1 point.'}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{goalHistory.push(structuredClone(goalRounds));goalMode=b.dataset.mode;goalRounds=[null,null,null,null];document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));renderGoals()});
+$('goalUndo').onclick=()=>{if(goalHistory.length)goalRounds=goalHistory.pop();renderGoals()};$('goalClear').onclick=()=>{goalHistory.push(structuredClone(goalRounds));goalRounds=[null,null,null,null];renderGoals()};$('goalSet').onclick=()=>setScore('goals',goalSum());
+const numNames={bonus:'Bonus card points',eggs:'Eggs',cached:'Cached food',tucked:'Tucked cards'};
+function renderNumeric(){$('numericLabel').textContent=numNames[numCat].toUpperCase();$('numericValue').textContent=numValue||'0';$('keypad').innerHTML='';['7','8','9','4','5','6','1','2','3','⌫','0','00'].forEach(n=>{let b=document.createElement('button');b.className='key'+(n==='0'?' zero':'');b.textContent=n;b.onclick=()=>{numHistory.push(numValue);if(n==='⌫')numValue=numValue.slice(0,-1);else numValue=(numValue+n).replace(/^0+(?=\d)/,'').slice(0,7);renderNumeric()};$('keypad').append(b)})}
+$('numUndo').onclick=()=>{if(numHistory.length)numValue=numHistory.pop();else numValue=numValue.slice(0,-1);renderNumeric()};$('numClear').onclick=()=>{numHistory.push(numValue);numValue='';renderNumeric()};$('numSet').onclick=()=>setScore(numCat,numValue);
+addPlayer();addPlayer();addPlayer();initFields();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
