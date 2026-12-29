@@ -12,13 +12,13 @@
 button,input{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;min-height:100dvh;padding:14px 14px 24px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .brand{font-weight:800;letter-spacing:.02em;font-size:19px}.sub{font-size:12px;color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #253b2b0b}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #253b2b0b}.goal-card{min-height:590px;display:flex;flex-direction:column}.goal-card .goalgrid{flex:1;min-height:0}.goal-card .goalcol{min-height:0}
 h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:18px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.total{font-size:38px;font-weight:800;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums}
 .muted{color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;color:var(--ink);font-weight:650}
 .btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.soft{background:var(--green2);border-color:var(--green2)}.btn.danger{color:var(--red)}
-.btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.btnrow .btn{padding:13px 5px;min-height:46px}
-.screen{display:none}.screen.active{display:block}
+.btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.goal-card .btnrow{margin-top:auto;padding-top:14px}.btnrow .btn{padding:13px 5px;min-height:46px}
+.screen{display:none}.screen.active{display:block}[hidden]{display:none!important}
 .category{display:flex;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);gap:8px}.category:last-child{border:0}.category .label{flex:1;font-weight:650}.category .val{font-weight:800;font-size:19px;min-width:34px;text-align:right}
 .numbergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.key{height:64px;background:white;border:1px solid var(--line);border-radius:13px;font-size:26px;font-weight:700;color:var(--ink)}
 .birdhead{display:grid;grid-template-columns:1fr 52px 1fr;align-items:center;gap:8px}.birdhead .count{text-align:right}.handtoggle{width:48px;height:42px;padding:0;font-size:23px;background:var(--green2);border-color:#9aaf9d;color:var(--green)}
@@ -26,27 +26,27 @@ h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:18px}
 .birdnums{display:grid;gap:6px}.birdnum{height:39px;border:1px solid #9aaf9d;background:var(--green2);border-radius:8px;font-size:20px;font-weight:750;color:var(--green)}
 .birdlist{border:1px dashed #aab6aa;border-radius:12px;padding:8px;min-height:390px}.birditem{display:flex;align-items:center;padding:6px 5px;border-bottom:1px solid var(--line);gap:8px}.birditem strong{margin-left:auto;font-size:18px}.x{border:0;background:none;color:var(--muted);font-size:20px;padding:0 5px}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mode button{padding:12px 6px}.mode button.selected{background:var(--green);color:white;border-color:var(--green)}
-.goalgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.goalcol{border:1px solid var(--line);border-radius:11px;padding:7px 4px;text-align:center;min-width:0;background:#fffefa}
-.goalcol h3{font-size:13px;margin:0 0 7px}
-.goalchoice{width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:7px 1px;margin:3px 0;color:var(--ink);font-size:12px;font-weight:650}
+[hidden]{display:none!important}.goalgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;min-height:320px;direction:rtl}.goalcol{direction:ltr}
+.goalcol{border:1px solid var(--line);border-radius:11px;padding:9px 6px;text-align:center;min-width:0;background:#fffefa;display:flex;flex-direction:column;min-height:320px}
+.goalcol h3{font-size:14px;margin:0 0 9px;flex:0 0 auto}
+.goalchoice{width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 2px;margin:4px 0;color:var(--ink);font-size:13px;font-weight:650;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .goalchoice.selected{background:var(--green2);border-color:#8ba38e;color:var(--green)}
-.goalchoice .seg{display:block;font-size:9px;color:var(--muted);font-weight:500}
-.goalresult{border-top:1px solid var(--line);margin-top:7px;padding-top:7px;font-size:12px;color:var(--muted)}
-.goalresult strong{display:block;font-size:22px;color:var(--green)}
-.bluechoices{display:flex;flex-direction:column;gap:4px}
+.goalchoice .seg{display:block;font-size:10px;color:var(--muted);font-weight:500}.segments{display:flex;justify-content:center;align-items:center;gap:3px;margin-top:6px}.segment-box{display:block;width:9px;height:9px;border:1px solid #27352d;border-radius:1px;background:transparent}.segment-box.filled{background:#171b18;border-color:#171b18}
+.goalresult{border-top:1px solid var(--line);margin-top:7px;padding-top:7px;font-size:12px;color:var(--muted);flex:0 0 auto}
+.goalresult strong{display:block;font-size:23px;color:var(--green)}
+.bluechoices{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;align-items:stretch}.bluechoices .goalchoice{display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 0}
 .bluechoices button{width:100%;padding:7px 0}
 .note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}
 .highscores{display:grid;gap:7px;margin-top:10px}.highscore{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}.highscore:last-child{border:0}.highscore .rank{color:var(--gold);font-weight:800}.highscore strong{font-size:18px;color:var(--green)}.highscore small{display:block;color:var(--muted);font-size:11px}
 footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
-@media(max-width:420px){.app{padding:10px 12px 24px}.card{padding:12px}.goalgrid{gap:4px}.goalcol{padding:6px 2px}.goalchoice{font-size:11px}.goalchoice .seg{font-size:8px}.birdlayout{grid-template-columns:70px 1fr;gap:9px}.birdlayout.right{grid-template-columns:1fr 70px}.birdnum{height:39px}.birdlist{min-height:390px}}
+@media(max-width:420px){.app{padding:10px 12px 24px}.card{padding:12px}.goalgrid{gap:5px}.goalcol{padding:8px 3px}.goalchoice{font-size:12px}.goalchoice .seg{font-size:9px}.birdlayout{grid-template-columns:70px 1fr;gap:9px}.birdlayout.right{grid-template-columns:1fr 70px}.birdnum{height:39px}.birdlist{min-height:390px}}
 </style>
 </head>
 <body><div class="app">
 <header><div><div class="brand">🪶 WINGSPAN SCOREKEEPER</div><div class="sub">Game score calculator</div></div><button class="btn" id="newGameBtn">New game</button></header>
 
 <section id="main" class="screen active">
- <div class="card"><div class="topline"><div><div class="muted">PLAYER SCORE</div><div class="total" id="mainTotal">0</div><div class="muted">TOTAL SCORE</div></div><button class="btn" id="recordScore">Record score</button></div></div>
+ <div class="card"><div class="topline"><div><div class="muted">PLAYER SCORE</div><div class="total" id="mainTotal">0</div><div class="muted">TOTAL SCORE</div></div><span class="muted" id="recordStatus">Scorecard in progress</span></div></div>
  <div class="card"><div class="topline"><h2>Scorecard</h2><span class="muted">1 player</span></div><div id="categories"></div></div>
  <div class="card"><div class="topline"><h2>Personal best scores</h2><span class="muted">Highest first</span></div><div id="highscores" class="highscores"></div></div>
 </section>
@@ -60,11 +60,10 @@ footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
 </section>
 
 <section id="goals" class="screen">
- <div class="card">
+ <div class="card goal-card">
   <div class="topline"><div><div class="muted">END-OF-ROUND POINTS</div><div class="total" id="goalTotal">0</div></div><div class="muted" id="goalCount">0 / 4 rounds</div></div>
   <div class="mode"><button class="btn selected" data-mode="green">Green · Majority</button><button class="btn" data-mode="blue">Blue · 1 each</button></div>
   <div id="greenGoals" class="goalgrid"></div><div id="blueGoals" class="goalgrid" hidden></div>
-  <p class="note" id="goalNote">Select the number of players tied at each place. Tied players share the points for the occupied places, rounded down.</p>
   <div class="btnrow"><button class="btn" id="goalUndo">↶ Undo</button><button class="btn" id="goalClear">Clear</button><button class="btn primary" id="goalSet">Set</button></div>
  </div>
 </section>
@@ -76,27 +75,42 @@ footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
   <div class="btnrow"><button class="btn" id="numUndo">↶ Undo</button><button class="btn" id="numClear">Clear</button><button class="btn primary" id="numSet">Set</button></div>
  </div>
 </section>
-<footer>Version 1.1.0</footer>
+<footer>Version 1.1.7</footer>
 </div>
 <script>
 const cats=[['birds','Bird points'],['goals','End-of-round goals'],['bonus','Bonus cards'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
 const numNames={bonus:'Bonus card points',eggs:'Eggs',cached:'Cached food',tucked:'Tucked cards'};
 const $=id=>document.getElementById(id);
 let scores={birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0};
+let completed=new Set(), currentGameRecordId=null;
 let birdValues=[],birdRight=false,goalMode='green',goalRounds=[null,null,null,null],goalHistory=[],numValue='',numHistory=[],highScores=[];
-function load(){try{let s=JSON.parse(localStorage.getItem('wingspan-scorekeeper-v110')||'{}');if(s.scores)scores={...scores,...s.scores};birdRight=!!s.birdRight;highScores=Array.isArray(s.highScores)?s.highScores:[]}catch(e){}}
-function persist(){try{localStorage.setItem('wingspan-scorekeeper-v110',JSON.stringify({scores,birdRight,highScores}))}catch(e){}}
+function load(){try{let s=JSON.parse(localStorage.getItem('wingspan-scorekeeper-v110')||'{}');if(s.scores)scores={...scores,...s.scores};completed=new Set(Array.isArray(s.completed)?s.completed:[]);currentGameRecordId=s.currentGameRecordId||null;birdRight=!!s.birdRight;highScores=Array.isArray(s.highScores)?s.highScores:[]}catch(e){}}
+function persist(){try{localStorage.setItem('wingspan-scorekeeper-v110',JSON.stringify({scores,completed:[...completed],currentGameRecordId,birdRight,highScores}))}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
 function total(){return Object.values(scores).reduce((a,b)=>a+(Number(b)||0),0)}
-function renderMain(){$('mainTotal').textContent=total();$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${scores[key]||0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});renderHighScores()}
+function renderMain(){$('mainTotal').textContent=total();$('recordStatus').textContent=completed.size===cats.length?'Game score saved automatically':`${completed.size} / ${cats.length} categories entered`;$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${scores[key]||0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});renderHighScores()}
 function renderHighScores(){let box=$('highscores');box.innerHTML='';if(!highScores.length){box.innerHTML='<div class="muted">No recorded games yet.</div>';return}highScores.slice(0,10).forEach((r,i)=>{let d=document.createElement('div');d.className='highscore';let date=new Date(r.date);d.innerHTML=`<span class="rank">${i+1}</span><span><small>${date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${date.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</small></span><strong>${r.score}</strong>`;box.append(d)})}
-function record(){highScores.push({score:total(),date:new Date().toISOString()});highScores.sort((a,b)=>b.score-a.score||new Date(b.date)-new Date(a.date));highScores=highScores.slice(0,20);persist();renderHighScores()}
-function resetGame(){if(total()>0)record();scores={birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0};birdValues=[];goalRounds=[null,null,null,null];numValue='';persist();renderMain();show('main')}
+function autoRecordIfComplete(){
+ if(completed.size!==cats.length)return;
+ const now=new Date().toISOString();
+ if(currentGameRecordId){
+   const existing=highScores.find(r=>r.id===currentGameRecordId);
+   if(existing){existing.score=total();existing.updated=now;}
+   else {currentGameRecordId=null;}
+ }
+ if(!currentGameRecordId){
+   currentGameRecordId='game-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+   highScores.push({id:currentGameRecordId,score:total(),date:now});
+ }
+ highScores.sort((a,b)=>b.score-a.score||new Date(b.date)-new Date(a.date));
+ highScores=highScores.slice(0,20);
+ persist();
+}
+function resetGame(){scores={birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0};completed=new Set();currentGameRecordId=null;birdValues=[];goalRounds=[null,null,null,null];numValue='';persist();renderMain();show('main')}
 function openCat(k){if(k==='birds'){birdValues=[];renderBirds();show('birds')}else if(k==='goals'){goalRounds=[null,null,null,null];goalHistory=[];goalMode='green';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode==='green'));renderGoals();show('goals')}else{numCat=k;numValue=String(scores[k]||'');numHistory=[];renderNumeric();show('numeric')}}
 let numCat='eggs';
-function setScore(k,v){scores[k]=Number(v)||0;persist();renderMain();show('main')}
-$('newGameBtn').onclick=()=>{if(confirm('Start a new game? The current score will be recorded in Personal best scores.'))resetGame()};
-$('recordScore').onclick=()=>{record();alert('Score recorded in Personal best scores.')};
+function setScore(k,v){scores[k]=Number(v)||0;completed.add(k);autoRecordIfComplete();persist();renderMain();show('main')}
+$('newGameBtn').onclick=()=>{if(confirm('Start a new game? A completed game is already saved automatically.'))resetGame()};
 
 for(let i=0;i<10;i++){let b=document.createElement('button');b.className='birdnum';b.textContent=i;b.onclick=()=>{if(birdValues.length<15){birdValues.push(i);renderBirds()}};$('birdNumbers').append(b)}
 function renderBirds(){$('birdTotal').textContent=birdValues.reduce((a,b)=>a+b,0);$('birdCount').textContent=`${birdValues.length} / 15 birds`;$('birdList').innerHTML=birdValues.length?'':'<p class="muted" style="text-align:center;padding:35px 5px">Tap a value to add a bird.</p>';birdValues.forEach((v,i)=>{let d=document.createElement('div');d.className='birditem';d.innerHTML=`<span class="muted">${i+1}.</span><strong>${v}</strong><button class="x" aria-label="Remove bird">×</button>`;d.querySelector('button').onclick=()=>{birdValues.splice(i,1);renderBirds()};$('birdList').append(d)});$('birdLayout').classList.toggle('right',birdRight);}
@@ -108,12 +122,11 @@ function goalScore(i){let r=goalRounds[i];return !r?0:(goalMode==='blue'?r.count
 function goalSum(){return goalRounds.reduce((s,r,i)=>s+goalScore(i),0)}
 function renderGoals(){
  $('goalTotal').textContent=goalSum();$('goalCount').textContent=goalRounds.filter(Boolean).length+' / 4 rounds';
- $('greenGoals').innerHTML='';greenPts.forEach((pts,i)=>{let col=document.createElement('div');col.className='goalcol';col.innerHTML=`<h3>Round ${i+1}</h3>`;['1st','2nd','3rd','0'].forEach((label,j)=>{let count=goalRounds[i]?.rank===j?goalRounds[i].count:0;let b=document.createElement('button');b.className='goalchoice'+(count?' selected':'');b.innerHTML=`${label}<span class="seg">${count}/5</span>`;b.onclick=()=>{goalHistory.push(JSON.parse(JSON.stringify(goalRounds)));let old=goalRounds[i];goalRounds[i]=old?.rank===j?(old.count>=5?null:{rank:j,count:old.count+1}):{rank:j,count:1};renderGoals()};col.append(b)});let result=document.createElement('div');result.className='goalresult';result.innerHTML=`Round points<strong>${greenRoundScore(i)}</strong>`;col.append(result);$('greenGoals').append(col)});
+ $('greenGoals').innerHTML='';greenPts.forEach((pts,i)=>{let col=document.createElement('div');col.className='goalcol';col.innerHTML=`<h3>Round ${i+1}</h3>`;['1st','2nd','3rd','0'].forEach((label,j)=>{let count=goalRounds[i]?.rank===j?goalRounds[i].count:0;let b=document.createElement('button');b.className='goalchoice'+(count?' selected':'');b.innerHTML=`${label}<span class="segments" aria-label="${count} players tied">${Array.from({length:5},(_,n)=>`<i class="segment-box${n<count?' filled':''}"></i>`).join('')}</span>`;b.onclick=()=>{goalHistory.push(JSON.parse(JSON.stringify(goalRounds)));let old=goalRounds[i];goalRounds[i]=old?.rank===j?(old.count>=5?null:{rank:j,count:old.count+1}):{rank:j,count:1};renderGoals()};col.append(b)});let result=document.createElement('div');result.className='goalresult';result.innerHTML=`Round points<strong>${greenRoundScore(i)}</strong>`;col.append(result);$('greenGoals').append(col)});
  $('blueGoals').innerHTML='';goalRounds.forEach((r,i)=>{let col=document.createElement('div');col.className='goalcol';col.innerHTML=`<h3>Round ${i+1}</h3>`;let choices=document.createElement('div');choices.className='bluechoices';[5,4,3,2,1,0].forEach(n=>{let b=document.createElement('button');b.className='goalchoice'+(r?.count===n?' selected':'');b.textContent=n;b.onclick=()=>{goalHistory.push(JSON.parse(JSON.stringify(goalRounds)));goalRounds[i]=r?.count===n?null:{count:n};renderGoals()};choices.append(b)});col.append(choices);let result=document.createElement('div');result.className='goalresult';result.innerHTML=`Round points<strong>${r?.count??0}</strong>`;col.append(result);$('blueGoals').append(col)});
  $('greenGoals').hidden=goalMode!=='green';$('blueGoals').hidden=goalMode!=='blue';
- $('goalNote').textContent=goalMode==='green'?'Select a placing once for each tied player. Ties share the points for all occupied places (including 0), divided by the number tied and rounded down.':'Select the number of qualifying items. Each item is worth 1 point.';
 }
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{goalHistory.push(JSON.parse(JSON.stringify(goalRounds)));goalMode=b.dataset.mode;goalRounds=[null,null,null,null];document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));renderGoals()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(goalMode!==b.dataset.mode){goalMode=b.dataset.mode;goalRounds=[null,null,null,null];goalHistory=[];}document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));renderGoals()});
 $('goalUndo').onclick=()=>{if(goalHistory.length)goalRounds=goalHistory.pop();renderGoals()};
 $('goalClear').onclick=()=>{goalHistory.push(JSON.parse(JSON.stringify(goalRounds)));goalRounds=[null,null,null,null];renderGoals()};
 $('goalSet').onclick=()=>setScore('goals',goalSum());
