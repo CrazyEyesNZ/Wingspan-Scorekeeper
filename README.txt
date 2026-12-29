@@ -1,3 +1,20 @@
+WINGSPAN SCOREKEEPER - VERSION 1.2.6
+
+- Main scorecard shows the top 3 personal bests. The full list still opens from the heading.
+
+Upload index.html, manifest.webmanifest and sw.js to the GitHub Pages repository.
+
+----------------------------------------
+WINGSPAN SCOREKEEPER - VERSION 1.2.5
+
+- Tap "Personal best scores" to open a page listing every saved score.
+- Each score has a Delete button, with a confirmation. Done returns to the scorecard.
+- If the current game's score is deleted, correcting that game does not save it again. New game resumes automatic saving.
+- No scoring rules or calculator layouts changed.
+
+Upload index.html, manifest.webmanifest and sw.js to the GitHub Pages repository.
+
+----------------------------------------
 WINGSPAN SCOREKEEPER - VERSION 1.2.4
 
 Built from the 1.2.0 package against the complete application specification.

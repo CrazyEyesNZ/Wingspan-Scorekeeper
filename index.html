@@ -40,6 +40,7 @@ h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:18px}
 .bluechoices button{width:100%;padding:7px 0}
 .note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}
 .highscores{display:grid;gap:7px;margin-top:10px}.highscore{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}.highscore:last-child{border:0}.highscore .rank{color:var(--gold);font-weight:800}.highscore strong{font-size:18px;color:var(--green)}.highscore small{display:block;color:var(--muted);font-size:11px}
+.besthead{width:100%;border:0;background:none;padding:0;min-height:44px;margin:-8px 0;color:var(--ink);text-align:left}#allscores .highscore{grid-template-columns:32px 1fr auto auto;gap:12px}#allscores .btn{min-height:44px;padding:0 13px}
 footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
 header .btn{white-space:nowrap}
 @media(max-width:480px){.brand{font-size:clamp(11px,4.2vw - 1.4px,18px);letter-spacing:0;white-space:nowrap}header .btn{padding:11px 10px}}
@@ -53,7 +54,11 @@ header .btn{white-space:nowrap}
 <section id="main" class="screen active">
  <div class="card"><div class="topline"><div><div class="muted">PLAYER SCORE</div><div class="total" id="mainTotal">0</div><div class="muted">TOTAL SCORE</div></div><span class="muted" id="recordStatus">Scorecard in progress</span></div></div>
  <div class="card"><div class="topline"><h2>Scorecard</h2><span class="muted">1 player</span></div><div id="categories"></div></div>
- <div class="card"><div class="topline"><h2>Personal best scores</h2><span class="muted">Highest first</span></div><div id="highscores" class="highscores"></div></div>
+ <div class="card"><button class="topline besthead" id="openBests"><h2>Personal best scores</h2><span class="muted">View all ›</span></button><div id="highscores" class="highscores"></div></div>
+</section>
+
+<section id="bests" class="screen">
+ <div class="card"><div class="topline"><div><h2>Personal best scores</h2><span class="muted" id="bestCount"></span></div><button class="btn primary" id="bestsDone">Done</button></div><div id="allscores" class="highscores"></div></div>
 </section>
 
 <section id="birds" class="screen">
@@ -80,7 +85,7 @@ header .btn{white-space:nowrap}
   <div class="btnrow"><button class="btn" id="numUndo">↶ Undo</button><button class="btn" id="numClear">Clear</button><button class="btn primary" id="numSet">Set</button></div>
  </div>
 </section>
-<footer>Version 1.2.4</footer>
+<footer>Version 1.2.6</footer>
 </div>
 <script>
 const cats=[['birds','Bird points'],['bonus','Bonus cards'],['goals','End-of-round goals'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
@@ -91,12 +96,14 @@ let completed=new Set(), currentGameRecordId=null;
 let birdValues=[],birdRight=false,goalMode='green',goalRounds=[null,null,null,null],goalHistory=[],goalOther=[null,null,null,null],numValue='',numHistory=[],highScores=[];
 function load(){try{let s=JSON.parse(localStorage.getItem('wingspan-scorekeeper-v110')||'{}');if(s.scores)scores={...scores,...s.scores};completed=new Set(Array.isArray(s.completed)?s.completed:[]);currentGameRecordId=s.currentGameRecordId||null;birdRight=!!s.birdRight;if(Array.isArray(s.birdValues))birdValues=s.birdValues.slice(0,15);if(s.goalMode==='blue')goalMode='blue';if(Array.isArray(s.goalRounds)&&s.goalRounds.length===4)goalRounds=s.goalRounds;if(Array.isArray(s.goalOther)&&s.goalOther.length===4)goalOther=s.goalOther;highScores=Array.isArray(s.highScores)?s.highScores:[]}catch(e){}}
 function persist(){try{localStorage.setItem('wingspan-scorekeeper-v110',JSON.stringify({scores,completed:[...completed],currentGameRecordId,birdRight,highScores,birdValues,goalMode,goalRounds,goalOther}))}catch(e){}}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.body.classList.toggle('calculating',id!=='main');window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.body.classList.toggle('calculating',id!=='main'&&id!=='bests');window.scrollTo(0,0)}
 function total(){return Object.values(scores).reduce((a,b)=>a+(Number(b)||0),0)}
-function renderMain(){$('mainTotal').textContent=total();$('recordStatus').textContent=completed.size===cats.length?'Game score saved automatically':`${completed.size} / ${cats.length} categories entered`;$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${scores[key]||0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});renderHighScores()}
-function renderHighScores(){let box=$('highscores');box.innerHTML='';if(!highScores.length){box.innerHTML='<div class="muted">No recorded games yet.</div>';return}highScores.slice(0,10).forEach((r,i)=>{let d=document.createElement('div');d.className='highscore';let date=new Date(r.date);d.innerHTML=`<span class="rank">${i+1}</span><span><small>${date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${date.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</small></span><strong>${r.score}</strong>`;box.append(d)})}
+function renderMain(){$('mainTotal').textContent=total();$('recordStatus').textContent=completed.size===cats.length?(currentGameRecordId==='deleted'?'Game score deleted':'Game score saved automatically'):`${completed.size} / ${cats.length} categories entered`;$('categories').innerHTML='';cats.forEach(([key,label])=>{let d=document.createElement('div');d.className='category';d.innerHTML=`<div class="label">${label}</div><div class="val">${scores[key]||0}</div><button class="btn soft">Enter ›</button>`;d.querySelector('button').onclick=()=>openCat(key);$('categories').append(d)});renderHighScores()}
+function renderHighScores(){fillScores($('highscores'),3,false);fillScores($('allscores'),20,true);$('bestCount').textContent=highScores.length===1?'1 saved score':`${highScores.length} saved scores`}
+function deleteScore(r){if(!confirm(`Delete the score of ${r.score}? This can't be undone.`))return;highScores=highScores.filter(x=>x!==r);if(r.id&&r.id===currentGameRecordId)currentGameRecordId='deleted';persist();renderMain()}
+function fillScores(box,limit,canDelete){box.innerHTML='';if(!highScores.length){box.innerHTML='<div class="muted">No recorded games yet.</div>';return}highScores.slice(0,limit).forEach((r,i)=>{let d=document.createElement('div');d.className='highscore';let date=new Date(r.date);d.innerHTML=`<span class="rank">${i+1}</span><span><small>${date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${date.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}</small></span><strong>${r.score}</strong>`;if(canDelete){let b=document.createElement('button');b.className='btn danger';b.textContent='Delete';b.setAttribute('aria-label',`Delete score ${r.score}`);b.onclick=()=>deleteScore(r);d.append(b)}box.append(d)})}
 function autoRecordIfComplete(){
- if(completed.size!==cats.length)return;
+ if(completed.size!==cats.length||currentGameRecordId==='deleted')return;
  const now=new Date().toISOString();
  if(currentGameRecordId){
    const existing=highScores.find(r=>r.id===currentGameRecordId);
@@ -115,6 +122,7 @@ function resetGame(){scores={birds:0,goals:0,bonus:0,eggs:0,cached:0,tucked:0};c
 function openCat(k){if(k==='birds'){renderBirds();show('birds')}else if(k==='goals'){goalHistory=[];document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===goalMode));renderGoals();show('goals')}else{numCat=k;numValue=String(scores[k]||'');numHistory=[];renderNumeric();show('numeric')}}
 let numCat='eggs';
 function setScore(k,v){scores[k]=Number(v)||0;completed.add(k);autoRecordIfComplete();persist();renderMain();show('main')}
+$('openBests').onclick=()=>show('bests');$('bestsDone').onclick=()=>show('main');
 $('newGameBtn').onclick=()=>{if(confirm('Start a new game? A completed game is already saved automatically.'))resetGame()};
 
 for(let i=0;i<10;i++){let b=document.createElement('button');b.className='birdnum';b.textContent=i;b.onclick=()=>{if(birdValues.length<15){birdValues.push(i);renderBirds()}};$('birdNumbers').append(b)}

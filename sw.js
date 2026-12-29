@@ -1,4 +1,4 @@
-const CACHE="wingspan-score-v1.2.4";
+const CACHE="wingspan-score-v1.2.6";
 self.addEventListener("install", event => event.waitUntil((async () => {
  const cache=await caches.open(CACHE);
  await cache.addAll(["./","./index.html","./manifest.webmanifest"].map(url=>new Request(url,{cache:"reload"})));
