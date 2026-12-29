@@ -24,7 +24,7 @@ h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:18px}
 .birdhead{display:grid;grid-template-columns:1fr 52px 1fr;align-items:center;gap:8px}.birdhead .count{text-align:right}.handtoggle{width:48px;height:42px;padding:0;font-size:23px;background:var(--green2);border-color:#9aaf9d;color:var(--green)}
 .birdlayout{display:grid;grid-template-columns:76px 1fr;gap:12px;margin-top:14px}.birdlayout.right{grid-template-columns:1fr 76px}.birdlayout.right .birdnums{grid-column:2}.birdlayout.right .birdlist{grid-column:1;grid-row:1}
 .birdnums{display:grid;gap:6px}.birdnum{height:39px;border:1px solid #9aaf9d;background:var(--green2);border-radius:8px;font-size:20px;font-weight:750;color:var(--green)}
-.birdlist{border:1px dashed #aab6aa;border-radius:12px;padding:8px;min-height:390px}.birditem{display:flex;align-items:center;padding:6px 5px;border-bottom:1px solid var(--line);gap:8px}.birditem strong{margin-left:auto;font-size:18px}.x{border:0;background:none;color:var(--muted);font-size:20px;padding:0 5px}
+.birdlist{border:1px dashed #aab6aa;border-radius:12px;padding:5px 6px;min-height:390px;overflow:hidden}.birditem{display:flex;align-items:center;padding:0 4px;border-bottom:0;gap:5px;height:19px;min-height:19px;line-height:16px;overflow:hidden}.birditem .muted{font-size:10px;line-height:16px}.birditem strong{margin-left:auto;font-size:13px;line-height:16px;font-weight:600}.x{border:0;background:none;color:var(--muted);font-size:20px;padding:0 5px}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mode button{padding:12px 6px}.mode button.selected{background:var(--green);color:white;border-color:var(--green)}
 [hidden]{display:none!important}.goalgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;min-height:320px;direction:rtl}.goalcol{direction:ltr}
 .goalcol{border:1px solid var(--line);border-radius:11px;padding:9px 6px;text-align:center;min-width:0;background:#fffefa;display:flex;flex-direction:column;min-height:320px}
@@ -75,7 +75,7 @@ footer{font-size:11px;color:var(--muted);text-align:right;margin:20px 2px 4px}
   <div class="btnrow"><button class="btn" id="numUndo">↶ Undo</button><button class="btn" id="numClear">Clear</button><button class="btn primary" id="numSet">Set</button></div>
  </div>
 </section>
-<footer>Version 1.1.8</footer>
+<footer>Version 1.2.0</footer>
 </div>
 <script>
 const cats=[['birds','Bird points'],['bonus','Bonus cards'],['goals','End-of-round goals'],['eggs','Eggs'],['cached','Cached food'],['tucked','Tucked cards']];
